@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>أطفال - مغامرة التعلّم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Marhey:wght@500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Confetti canvas -->
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <button id="btn-back" class="icon-btn hidden" aria-label="رجوع">
+        <span>↩️</span>
+      </button>
+      <div class="brand-badge" id="brand-title">
+        <span class="brand-emoji">🌟</span>
+        <span>أطفال</span>
+      </div>
+      <div class="top-actions">
+        <div class="stars-pill" title="مجموع النجوم">
+          <span>⭐</span>
+          <span id="total-stars">0</span>
+        </div>
+        <button id="btn-lang" class="lang-btn" aria-label="تغيير لغة النطق">🗣️ عربي</button>
+        <button id="btn-sound" class="icon-btn" aria-label="تبديل الصوت">🔊</button>
+      </div>
+    </header>
+
+    <!-- Screen 1: Home -->
+    <main id="screen-home" class="screen active">
+      <div class="welcome-card">
+        <div class="mascot-badge" aria-hidden="true">🦉✨</div>
+        <h1>أهلاً بك يا بطل! 👋</h1>
+        <p>ماذا تحب أن نلعب ونتعلّم اليوم؟</p>
+      </div>
+
+      <div class="category-grid">
+        <button class="cat-card cat-arabic" data-category="arabic">
+          <div class="cat-icon">أ ب ت</div>
+          <div class="cat-title">الحروف العربية</div>
+          <div class="cat-progress" id="prog-arabic">0 / 13 مستويات</div>
+        </button>
+
+        <button class="cat-card cat-english" data-category="english">
+          <div class="cat-icon">A B C</div>
+          <div class="cat-title">الحروف الإنجليزية</div>
+          <div class="cat-progress" id="prog-english">0 / 11 مستويات</div>
+        </button>
+
+        <button class="cat-card cat-math" data-category="math">
+          <div class="cat-icon">➕➖</div>
+          <div class="cat-title">الجمع والطرح</div>
+          <div class="cat-progress" id="prog-math">0 / 8 مستويات</div>
+        </button>
+      </div>
+
+      <footer class="parent-footer">
+        <button id="btn-parent-unlock" class="parent-btn" title="اضغط مطولاً لفتح كل المستويات للأهل">
+          🔓 وضع الأهل (اضغط مطولاً لفتح/قفل المستويات)
+        </button>
+      </footer>
+    </main>
+
+    <!-- Screen 2: Levels -->
+    <main id="screen-levels" class="screen">
+      <div class="section-header">
+        <h2 id="levels-title">المستويات</h2>
+        <p id="levels-subtitle">اختر المستوى الذي تريد أن تبدأ به</p>
+      </div>
+      <div id="levels-grid" class="levels-grid"></div>
+    </main>
+
+    <!-- Screen 3: Learn (Optional mini-preview before quiz for letters) -->
+    <main id="screen-learn" class="screen">
+      <div class="section-header">
+        <h2 id="learn-title">هيا نتعرّف معاً! 🌟</h2>
+        <p>اضغط على أي بطاقة لتسمع النطق</p>
+      </div>
+      <div id="learn-cards" class="learn-cards"></div>
+      <button id="btn-start-quiz" class="primary-cta">ابدأ اللعب الآن 🎮</button>
+    </main>
+
+    <!-- Screen 4: Play / Quiz -->
+    <main id="screen-play" class="screen">
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-bar">
+          <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+        </div>
+        <span id="quiz-step-text" class="quiz-step-text">1 / 5</span>
+      </div>
+
+      <div id="question-box" class="question-box">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div id="choices-grid" class="choices-grid">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div id="feedback-banner" class="feedback-banner hidden"></div>
+    </main>
+
+    <!-- Screen 5: Level Complete -->
+    <main id="screen-win" class="screen">
+      <div class="win-card">
+        <div class="win-trophy">🏆</div>
+        <h2>أحسنت يا بطل!</h2>
+        <div id="win-stars" class="win-stars">⭐⭐⭐</div>
+        <p id="win-message">رائع! لقد فتحت مستوى جديداً 🎉</p>
+        <div class="win-actions">
+          <button id="btn-next-level" class="primary-cta">المستوى التالي ➡️</button>
+          <button id="btn-replay-level" class="secondary-cta">العب مرة أخرى 🔄</button>
+          <button id="btn-go-levels" class="secondary-cta">جميع المستويات 📋</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
