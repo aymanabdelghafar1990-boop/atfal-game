@@ -6,6 +6,7 @@
     "prepare-www": "node -e \"const fs=require('fs'); fs.mkdirSync('www',{recursive:true}); ['index.html','styles.css','data.js','audio.js','app.js'].forEach(f=>fs.copyFileSync(f,'www/'+f));\""
   },
   "dependencies": {
+    "@capacitor-community/text-to-speech": "^5.1.0",
     "@capacitor/android": "^6.0.0",
     "@capacitor/core": "^6.0.0"
   },

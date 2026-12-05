@@ -88,12 +88,55 @@ const SoundEngine = (() => {
     notes.forEach((n, i) => playTone(n, 0.24, 'triangle', i * 0.12, 0.2));
   }
 
-  function speak(text, lang = 'ar-EG') {
-    if (soundMode !== 'all' || !('speechSynthesis' in window)) return;
+  function getNativeTTS() {
+    return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech
+      ? window.Capacitor.Plugins.TextToSpeech
+      : null;
+  }
+
+  function unlockAudio() {
+    getCtx();
+  }
+  window.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
+  window.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+
+  async function speak(text, lang = 'ar-SA') {
+    if (soundMode !== 'all' || !text) return;
+
+    const nativeTTS = getNativeTTS();
+    const prefix = lang.split('-')[0];
+
+    if (nativeTTS) {
+      try {
+        await nativeTTS.stop().catch(() => {});
+        await nativeTTS.speak({
+          text: String(text),
+          lang,
+          rate: prefix === 'ar' ? 0.95 : 0.9,
+          pitch: 1.0,
+          volume: 1.0,
+          category: 'ambient'
+        });
+      } catch (_) {
+        // Fallback to base language code (e.g. 'ar' or 'en') if specific locale fails
+        try {
+          await nativeTTS.speak({
+            text: String(text),
+            lang: prefix,
+            rate: prefix === 'ar' ? 0.95 : 0.9,
+            pitch: 1.0,
+            volume: 1.0,
+            category: 'ambient'
+          });
+        } catch (__) {}
+      }
+      return;
+    }
+
+    if (!('speechSynthesis' in window)) return;
     try {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
-      const prefix = lang.split('-')[0];
       const bestVoice = pickBestVoice(lang) || pickBestVoice(prefix);
       if (bestVoice) {
         utter.voice = bestVoice;
@@ -101,7 +144,6 @@ const SoundEngine = (() => {
       } else {
         utter.lang = lang;
       }
-      // Slightly crisper rate for Arabic reduces robotic drawl
       utter.rate = prefix === 'ar' ? 0.98 : 0.92;
       utter.pitch = 1.0;
       window.speechSynthesis.speak(utter);
@@ -111,8 +153,10 @@ const SoundEngine = (() => {
   }
 
   function toggle() {
+    const nativeTTS = getNativeTTS();
     if (soundMode === 'all') {
       soundMode = 'sfx';
+      if (nativeTTS) nativeTTS.stop().catch(() => {});
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     } else if (soundMode === 'sfx') {
       soundMode = 'mute';
